@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skyfold"
+version = "0.1.0"
+description = "Everything in your sky on one map: aircraft, ships, APRS and satellites from the decoders you already run."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Can Berk Öcalir" }]
+requires-python = ">=3.10"
+dependencies = ["sgp4>=2.22"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications :: Ham Radio",
+]
+
+[project.urls]
+Homepage = "https://github.com/canocalir/skyfold"
+
+[project.scripts]
+skyfold = "skyfold.app:main"
+
+[tool.setuptools.packages.find]
+include = ["skyfold*"]
+
+[tool.setuptools.package-data]
+skyfold = ["web/*", "web/vendor/leaflet/*", "web/vendor/leaflet/images/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM"]
+ignore = ["E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,38 @@
+# skyfold: `docker compose up`, then open http://localhost:8080
+#
+# With no source configured it starts in demo mode (simulated traffic).
+# Uncomment the lines for the decoders you run. See the README for details.
+services:
+  skyfold:
+    build: .
+    image: skyfold:local
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      # - "10110:10110/udp"   # AIS-catcher: -u <this host> 10110
+    volumes:
+      - skyfold-data:/data   # satellite element-set cache
+    environment:
+      # Your receiver location (needed for satellite passes and distances).
+      # SKYFOLD_LAT: "52.52"
+      # SKYFOLD_LON: "13.40"
+      # SKYFOLD_ALT_M: "40"
+
+      # Aircraft: readsb / dump1090 / tar1090 aircraft.json
+      # SKYFOLD_ADSB_URL: "http://192.0.2.10/tar1090/data/aircraft.json"
+
+      # Ships: AIS-catcher sends NMEA or JSON over UDP to this port
+      # SKYFOLD_AIS_UDP: "0.0.0.0:10110"
+
+      # APRS: Direwolf KISS TCP (Direwolf listens on 8001 by default)
+      # SKYFOLD_APRS_KISS: "192.0.2.10:8001"
+
+      # Satellites: CelesTrak groups (comma separated)
+      # SKYFOLD_TLE_GROUPS: "stations,weather,amateur"
+
+      # Force demo mode on or off
+      # SKYFOLD_DEMO: "1"
+      TZ: "UTC"
+
+volumes:
+  skyfold-data:
