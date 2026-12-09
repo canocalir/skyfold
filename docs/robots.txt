@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://canocalir.github.io/skyfold/sitemap.xml
