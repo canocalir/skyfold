@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>skyfold: ADS-B, AIS, APRS and satellites on one self-hosted map</title>
+<meta name="description" content="skyfold is a free, open-source, self-hosted SDR dashboard that shows aircraft (ADS-B), ships (AIS), APRS stations and satellite passes on one map with a replay timeline. Works with readsb, tar1090, AIS-catcher and Direwolf on a Raspberry Pi.">
+<link rel="canonical" href="https://canocalir.github.io/skyfold/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="skyfold: everything in your sky, on one map">
+<meta property="og:description" content="Aircraft, ships, APRS and satellites from the SDR decoders you already run, in one fast self-hosted dashboard.">
+<meta property="og:url" content="https://canocalir.github.io/skyfold/">
+<meta property="og:image" content="https://canocalir.github.io/skyfold/screenshot-dark.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"skyfold","applicationCategory":"UtilitiesApplication","operatingSystem":"Linux, Raspberry Pi OS, Docker","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/canocalir/skyfold","author":{"@type":"Person","name":"Can Berk Öcalir"},"description":"Self-hosted dashboard for ADS-B aircraft, AIS ships, APRS stations and satellite passes on one map."}
+</script>
+<style>
+:root{color-scheme:dark light;--bg:#0b1020;--fg:#e8ecf4;--mut:#9aa6bd;--acc:#5ec8ff}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fb;--fg:#121826;--mut:#4a5568;--acc:#0a6fb0}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:960px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 .2em}h2{margin-top:2em}
+p.lead{font-size:1.15rem;color:var(--mut);margin-top:0}
+img{max-width:100%;height:auto;border-radius:10px}
+a{color:var(--acc)}.btn{display:inline-block;min-height:44px;padding:10px 18px;border:1px solid var(--acc);border-radius:8px;text-decoration:none;margin:8px 8px 0 0}
+pre{overflow-x:auto;padding:14px;border-radius:8px;background:rgba(127,127,127,.12)}
+ul{padding-left:1.2em}
+</style>
+</head>
+<body>
+<main>
+<h1>skyfold</h1>
+<p class="lead">Everything in your sky, on one map: aircraft (ADS-B), ships (AIS), APRS stations and satellites, from the free SDR decoders you already run.</p>
+<a class="btn" href="https://github.com/canocalir/skyfold">View on GitHub</a>
+<a class="btn" href="https://github.com/canocalir/skyfold#quick-start">Quick start</a>
+<p><img src="demo.gif" alt="skyfold demo: aircraft, ships and APRS stations moving on one map with a replay timeline" width="900" height="560" loading="lazy"></p>
+<h2>Why skyfold</h2>
+<ul>
+<li>One map instead of four tabs: tar1090, AIS-catcher, APRS and a satellite pass predictor in one view.</li>
+<li>A timeline to replay the past hour and see the next 12 hours of satellite passes.</li>
+<li>Light: Python standard library plus one dependency, no database, runs on a Raspberry Pi.</li>
+<li>Private: no analytics, no tracking, your data stays on your machine.</li>
+</ul>
+<h2>Works with</h2>
+<p>readsb, dump1090-fa, tar1090, ultrafeeder, AIS-catcher, Direwolf and CelesTrak element sets; any radio they support (RTL-SDR, Airspy, SDRplay, HackRF); Docker or plain Python on Linux.</p>
+<h2>Try it in a minute</h2>
+<pre><code>git clone https://github.com/canocalir/skyfold
+cd skyfold
+docker compose up      # then open http://localhost:8080 (demo mode)</code></pre>
+<p>MIT licence. Made by Can Berk Öcalir.</p>
+</main>
+</body>
+</html>

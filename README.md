@@ -35,6 +35,12 @@ puts all of them on one map, with one list, one search box and one timeline.
 |---|---|---|
 | <img src="docs/screenshot-dark.png" alt="Dark theme with an aircraft selected" width="400"> | <img src="docs/screenshot-light.png" alt="Light theme with a satellite, its footprint and ground track" width="400"> | <img src="docs/screenshot-mobile.png" alt="Phone layout" width="160"> |
 
+## Works with
+
+- **Decoders:** readsb, dump1090-fa, tar1090, ultrafeeder (ADS-B, 1090 MHz) · AIS-catcher (AIS, 162 MHz) · Direwolf (APRS, 144.800 / 144.390 MHz) · CelesTrak TLEs (satellites)
+- **Radios:** any SDR those decoders support: RTL-SDR, NESDR, Airspy, SDRplay RSP, HackRF
+- **Hosts:** Raspberry Pi (arm64), any Linux box, Docker / Docker Compose
+
 ## Quick start
 
 ```sh
@@ -169,6 +175,23 @@ element-set cache.
 skyfold has no login and is meant for your home network. Don't expose it to the internet as it
 is: put it behind a reverse proxy with authentication, or use a VPN. It never transmits on
 radio and only reads from your decoders.
+
+## FAQ
+
+**Can I see aircraft and ships on the same map?** Yes. Point skyfold at your ADS-B decoder
+(`aircraft.json`) and your AIS-catcher output, and both appear on one map with one search box.
+
+**Does it replace tar1090 or AIS-catcher?** No. It reads their output. Keep them running; skyfold
+is the combined view on top.
+
+**Does it work on a Raspberry Pi?** Yes. It needs Python 3.10+ and one small dependency, no
+database and no build step.
+
+**Does it send my data anywhere?** No. It only downloads satellite element sets from CelesTrak
+and map tiles from the tile server you configure. No analytics, no tracking.
+
+**Can I try it without an SDR?** Yes. With no decoders configured it starts in demo mode with
+simulated traffic.
 
 ## Contributing
 
